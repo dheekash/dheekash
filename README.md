@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <img src="profile/city-3d.svg" width="100%" alt="dheekash's last 12 months of contributions as an animated 3D city, one building per day, with commits, pull requests, stars, forks, repos, best streak and top languages. Updated daily.">
+  <img src="profile/city-3d.svg" width="100%" alt="dheekash's last 12 months of contributions as an animated 3D city, one building per day, with commits, pull requests, active days, issues, repos, best streak and core languages: SQL, DAX, Python, PySpark and T-SQL. Updated daily.">
 </p>
 
 <p align="center">

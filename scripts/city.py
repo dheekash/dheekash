@@ -199,30 +199,14 @@ def render(d):
         o.append(appear(inner, b))
         o.append(countup(x + 14, y + 57, val, b + .3, 28, ACCENT if i < 2 else "#0f172a"))
 
-    # languages: donut that draws itself, then turns slowly
-    total = sum(v[0] for _, v in d["langs"]) or 1
-    top = d["langs"][:5]
-    rest = total - sum(v[0] for _, v in top)
-    parts = [(nm, v[0], v[1]) for nm, v in top] + ([("Other", rest, "#5b6078")] if rest > 0 else [])
-    cx, cy, R = 930, 560, 56
-    circ = 2 * math.pi * R
-    o.append(appear(f'<text x="{x0}" y="{cy - 88}" {FONT} font-size="15" font-weight="700" fill="#0f172a">Top languages</text>'
-                    f'<text x="{x0 + 296}" y="{cy - 88}" {MONO} font-size="10.5" fill="#64748b" text-anchor="end">by code size</text>', 2.0, 6))
-    seg, acc = [], 0.0
-    for i, (nm, size, color) in enumerate(parts):
-        ln = size / total * circ
-        b = 2.2 + i * .18
-        seg.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{color}" stroke-width="18" stroke-dasharray="0 {circ:.1f}" stroke-dashoffset="{-acc:.1f}">'
-                   f'<animate attributeName="stroke-dasharray" from="0 {circ:.1f}" to="{max(ln - 2, .5):.1f} {circ:.1f}" begin="{b:.2f}s" dur=".6s" fill="freeze"/></circle>')
-        acc += ln
-        ly = cy - 62 + i * 24
-        o.append(appear(f'<circle cx="{x0 + 132}" cy="{ly - 4}" r="5" fill="{color}"/>'
-                        f'<text x="{x0 + 144}" y="{ly}" {FONT} font-size="13.5" fill="#0f172a">{nm}</text>'
-                        f'<text x="{x0 + 296}" y="{ly}" {MONO} font-size="12.5" fill="#475569" text-anchor="end">{size / total * 100:.1f}%</text>', b, 4))
-    o.append(f'<g transform="rotate(-90 {cx} {cy})"><g>{"".join(seg)}'
-             f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="40s" begin="3.5s" repeatCount="indefinite"/></g></g>')
-    o.append(f'<text x="{cx}" y="{cy + 6}" {FONT} font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">{len(d["langs"])}</text>'
-             f'<text x="{cx}" y="{cy + 22}" {FONT} font-size="10" fill="#475569" text-anchor="middle">languages</text>')
+    # core languages, from the resume (public repo code size would not show SQL or DAX work)
+    core = [("SQL", "#1d4ed8"), ("DAX", "#d97706"), ("Python", "#3776ab"), ("PySpark", "#e25a1c"), ("T-SQL", "#0f766e")]
+    o.append(appear(f'<text x="{x0}" y="{H - 248}" {FONT} font-size="15" font-weight="700" fill="#0f172a">Core languages</text>', 2.0, 6))
+    for i, (nm, color) in enumerate(core):
+        x, y = x0 + (i % 2) * (tw + gap), H - 230 + (i // 2) * 52
+        o.append(appear(f'<rect x="{x}" y="{y}" width="{tw}" height="40" rx="20" fill="#f4f6fa" stroke="#e2e8f0"/>'
+                        f'<circle cx="{x + 22}" cy="{y + 20}" r="6" fill="{color}"/>'
+                        f'<text x="{x + 38}" y="{y + 25}" {FONT} font-size="15" font-weight="700" fill="#0f172a">{nm}</text>', 2.2 + i * .15, 6))
 
     o.append(f'<text x="44" y="{H - 28}" {MONO} font-size="11" fill="#64748b">one building per day · taller = more contributions · updated {dt.date.today():%d %b %Y}</text>')
     o.append("</svg>")
