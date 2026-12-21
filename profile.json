@@ -1,0 +1,24 @@
+{
+  "username": "dheekash",
+  "name": "Dheeraj Kashyap",
+  "accent": "#d7ff3c",
+  "roles": ["Senior BI & Analytics Engineer", "Microsoft Fabric", "Power BI"],
+  "chips": ["Bengaluru, India", "Snowflake + Databricks"],
+  "headlines": [
+    "I build analytics platforms people can trust.",
+    "Lakehouses, semantic models and governed reporting.",
+    "From failing pipelines to under 1% failure rate."
+  ],
+  "about": "Senior BI & Analytics Engineer with 7+ years delivering enterprise analytics on Microsoft Fabric, Power BI, Snowflake and Databricks: lakehouse architecture, semantic modeling, DAX and governed reporting.",
+  "now": "building Fabric semantic models and medallion pipelines at DataStream IT Solutions.",
+  "links": [
+    {"kind": "linkedin", "label": "LinkedIn", "handle": "in/kashyap-dheeraj", "url": "https://linkedin.com/in/kashyap-dheeraj"},
+    {"kind": "website", "label": "Portfolio", "handle": "See my work", "url": "https://the-data-guy-dheeraj-portfolio.vercel.app"}
+  ],
+  "work_subtitle": "things I built",
+  "projects": [
+    {"repo": "dheeraj-portfolio", "description": "My portfolio: data case studies and résumé, built with Next.js.", "language": "TypeScript", "language_color": "#3178c6"},
+    {"repo": "designmeter-report", "description": "An analytics report for DesignMeter, built as a web page.", "language": "HTML", "language_color": "#e34c26"}
+  ],
+  "tools": ["py", "azure", "aws", "git", "ts", "react", "nextjs", "vercel"]
+}
