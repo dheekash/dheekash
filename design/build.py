@@ -272,8 +272,12 @@ def main():
         md.append(f'<p align="center">\n  <img src="assets/tools.svg" width="100%" alt="Tools I use: {esc(", ".join([n for _, n in TOOLS] + ["SQL", "DAX", "SQLMesh", "Delta Lake", "Azure Synapse", "Azure DevOps"]))}">\n</p>')
     md.append(f'<p align="center">\n  <img src="profile/city-3d.svg" width="100%" alt="{esc(user)}\'s last 12 months of contributions as an animated 3D city, one building per day, with commits, pull requests, active days, issues, repos, best streak and core languages: SQL, DAX, Python, PySpark and T-SQL. Updated daily.">\n</p>')
     md.append(f'<p align="center">\n  <img src="profile/fish.svg" width="100%" alt="Fish tank: a fish swims through the empty days of {esc(user)}\'s contribution graph and eats the food in them, while every day with contributions stays. Updated daily.">\n</p>')
-    (out / "README.md").write_text("\n\n".join(md) + "\n")
-    print(f"built {out}/README.md and {len(list((out / 'assets').glob('*.svg')))} panels")
+    readme_path = out / "README.md"
+    # The hybrid profile README is maintained as native Markdown. Preserve it
+    # when regenerating the original SVG panel set.
+    if not readme_path.exists() or "assets/profile-banner.svg" not in readme_path.read_text():
+        readme_path.write_text("\n\n".join(md) + "\n")
+    print(f"built {len(list((out / 'assets').glob('*.svg')))} panels; README: {readme_path}")
 
 
 if __name__ == "__main__":
